@@ -1,0 +1,174 @@
+% Style commun à toutes les versions du CV (packages, couleurs, polices, macros).
+% Les libellés qui dépendent de la langue (\envlabel, \detaillabel, \keyslabel,
+% \techenvlabel, \rowsep) sont définis par chaque version, voir fr/sections/libelles.tex.
+\usepackage[margin=0pt]{geometry}
+\usepackage{fontspec}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+
+% ---------------------------------------------------------------- Couleurs
+\definecolor{navy}{HTML}{1C2B3A}
+\definecolor{accent}{HTML}{1A968A}
+\definecolor{accentlight}{HTML}{6CC9BE}
+\definecolor{tint}{HTML}{E8F3F2}
+\definecolor{ink}{HTML}{1F2933}
+\definecolor{muted}{HTML}{7B8794}
+\definecolor{sidetext}{HTML}{C9D1D9}
+\definecolor{tagbg}{HTML}{2E4052}
+
+% ---------------------------------------------------------------- Polices
+\setmainfont{Roboto-Regular.ttf}[
+  BoldFont=Roboto-Bold.ttf,
+  ItalicFont=Roboto-LightItalic.ttf,
+  BoldItalicFont=Roboto-BoldItalic.ttf]
+\newfontfamily\lightfont{Roboto-Light.ttf}[ItalicFont=Roboto-LightItalic.ttf]
+\newfontfamily\mediumfont{Roboto-Medium.ttf}
+\newfontfamily\blackfont{Roboto-Black.ttf}
+\newfontfamily\spacedfont{Roboto-Bold.ttf}[LetterSpace=18]
+
+\color{ink}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\linespread{1.08}
+\pagestyle{empty}
+
+% ---------------------------------------------------------------- Listes
+\setlist[itemize,1]{label={\color{accent}\textbullet}, leftmargin=12pt,
+  labelsep=6pt, itemsep=1pt, topsep=2pt, parsep=0pt}
+\setlist[itemize,2]{label={\color{accent}\textendash}, leftmargin=14pt,
+  itemsep=0.5pt, topsep=1pt, parsep=0pt}
+
+% ---------------------------------------------------------------- Fond de la barre latérale (pages 1 et 2)
+\newlength{\sidew}\setlength{\sidew}{67mm}
+\newif\ifsidebar
+\AddToHook{shipout/background}{%
+  \ifsidebar
+    \put(0,0){\makebox(0,0)[tl]{\color{navy}\rule{\sidew}{\paperheight}}}%
+  \fi}
+
+% Page avec barre latérale :
+% marge haute barre, contenu barre, marge haute colonne, contenu colonne
+\newcommand{\sidebarpage}[4]{%
+  \noindent
+  \begin{minipage}[t][\dimexpr\paperheight-12pt][t]{\sidew}
+  \vspace*{#1}\hspace*{7mm}%
+  \begin{minipage}[t]{53mm}
+  #2
+  \end{minipage}
+  \end{minipage}%
+  \hspace{9mm}%
+  \begin{minipage}[t][\dimexpr\paperheight-12pt][t]{128mm}
+  \vspace*{#3}
+  #4
+  \end{minipage}
+  \clearpage}
+
+% ================================================================
+%  Macros — barre latérale
+% ================================================================
+\newcommand{\sidesection}[1]{%
+  \par\vspace{14pt}%
+  {\raggedright\color{white}\spacedfont\large\MakeUppercase{#1}\par}\vspace{4pt}%
+  {\color{accent}\rule{\linewidth}{0.8pt}}\par\vspace{8pt}}
+\newcommand{\sidelabel}[1]{%
+  {\color{accentlight}\spacedfont\scriptsize\MakeUppercase{#1}}\par\vspace{1pt}}
+\newcommand{\contact}[2]{%
+  \sidelabel{#1}{\color{sidetext}\lightfont\small #2}\par\vspace{6pt}}
+\newcommand{\skilltag}[1]{%
+  {\setlength{\fboxsep}{1.6pt}\colorbox{tagbg}{\color{white}\scriptsize\strut #1}}}
+\newcommand{\skillgroup}[2]{%
+  \sidelabel{#1}{\raggedright\lineskip=3pt #2\par}\vspace{7pt}}
+\newcommand{\formation}[3]{% année, diplôme, école
+  \sidelabel{#1}%
+  {\color{white}\mediumfont\small\raggedright #2\par}%
+  {\color{sidetext}\lightfont\small #3\par}\vspace{7pt}}
+\newcommand{\reference}[3]{% nom, poste, mail
+  {\color{white}\bfseries\small #1\par}%
+  {\color{sidetext}\lightfont\scriptsize\raggedright #2\par}%
+  {\color{accentlight}\lightfont\scriptsize\href{mailto:#3}{#3}\par}\vspace{6pt}}
+
+% ================================================================
+%  Macros — colonne principale (pages 1 et 2)
+% ================================================================
+\newcommand{\cvname}[2]{% prénom, nom
+  {\lightfont\fontsize{28}{32}\selectfont #1}\par\vspace{2pt}
+  {\bfseries\fontsize{28}{32}\selectfont #2}\par\vspace{10pt}}
+\newcommand{\cvtitle}[1]{% intitulé du CV
+  {\color{accent}\mediumfont\fontsize{13}{16}\selectfont #1}\par\vspace{8pt}}
+\newcommand{\cvsummary}[1]{% paragraphe d'accroche
+  {\lightfont\small\color{ink!85}
+  #1\par}
+  \vspace{8pt}}
+\newcommand{\mainsection}[1]{%
+  \par\vspace{12pt}%
+  {\spacedfont\large\MakeUppercase{#1}}\par\vspace{3pt}%
+  {\color{ink}\rule{\linewidth}{0.5pt}}\par\vspace{10pt}}
+\newcommand{\job}[3]{% entreprise, dates, poste
+  \par\vspace{6pt}%
+  {\bfseries\large #1}\hfill{\color{accent}\bfseries #2}\par\vspace{1pt}%
+  {\color{accent}\mediumfont #3}\par\vspace{3pt}}
+\newcommand{\jobdesc}[1]{{\itshape\color{ink!75} #1\par}\vspace{3pt}}
+\newcommand{\sub}[2]{% projet, durée
+  \par\vspace{4pt}{\bfseries #1}%
+  \if\relax\detokenize{#2}\relax\else~{\color{muted}\itshape\small·~#2}\fi\par}
+\newcommand{\subdesc}[1]{{\itshape\small\color{muted}#1\par}}
+\newcommand{\envline}[1]{%
+  \par\vspace{3pt}{\scriptsize\color{muted}\textbf{\envlabel} {\lightfont #1}\par}\vspace{8pt}}
+\newcommand{\stat}[3][]{% [note], valeur, légende
+  \colorbox{tint}{\begin{minipage}[t][16mm][t]{37mm}\centering
+    \vspace{2pt}{\color{accent}\bfseries\Large #2}\par
+    {\scriptsize\color{muted} #3\par}%
+    \if\relax\detokenize{#1}\relax\else{\fontsize{6.5}{8}\selectfont\color{muted}#1\par}\fi
+  \end{minipage}}}
+\newcommand{\closingrule}{\vspace{6pt}{\color{accent}\rule{\linewidth}{1pt}}}
+
+% ================================================================
+%  Macros — CV détaillé
+% ================================================================
+\newcounter{detailpage}\setcounter{detailpage}{2}
+\newcommand{\detailfooter}{%
+  \vfill
+  {\centering\scriptsize\color{muted}\lightfont
+   Thierry Allard Saint Albin · \detaillabel{} · \thepage\par}\vspace{10mm}}
+\newcommand{\runninghead}[1]{%
+  {\color{muted}\spacedfont\scriptsize\MakeUppercase{#1}}\par\vspace{2pt}%
+  {\color{muted!40}\rule{\linewidth}{0.4pt}}\par\vspace{14pt}}
+\newcommand{\company}[3]{% entreprise, poste, dates
+  {\color{accent}\rule{\linewidth}{2mm}}\par\vspace{6pt}%
+  {\blackfont\fontsize{20}{24}\selectfont #1}\par\vspace{6pt}%
+  {\color{accent}\mediumfont #2\hfill #3}\par\vspace{3pt}%
+  {\color{ink}\rule{\linewidth}{0.4pt}}\par\vspace{10pt}}
+\newcommand{\intro}[1]{%
+  \colorbox{tint}{\begin{minipage}{\dimexpr\linewidth-2\fboxsep}
+    \vspace{6pt}{\itshape\small #1\par}\vspace{6pt}\end{minipage}}\par\vspace{16pt}}
+\newcommand{\project}[2]{% nom, sous-ligne
+  \par\vspace{6pt}{\bfseries\fontsize{14}{17}\selectfont #1}\par\vspace{3pt}%
+  \if\relax\detokenize{#2}\relax\else
+    {\color{accent}\spacedfont\scriptsize\MakeUppercase{#2}}\par\vspace{6pt}\fi}
+\newcommand{\tagline}[1]{{\itshape\color{muted}\fontsize{11}{14}\selectfont #1\par}\vspace{6pt}}
+\newcommand{\keyhead}[1]{%
+  \par\vspace{12pt}{\color{accent}\spacedfont\scriptsize\MakeUppercase{#1}}\par\vspace{4pt}}
+\newcommand{\keys}{\keyhead{\keyslabel}}
+% Sous-puces en plus petit et plus léger, comme l'original
+\newenvironment{details}
+  {\begin{itemize}\small}
+  {\end{itemize}}
+\newenvironment{subdetails}
+  {\begin{itemize}\footnotesize\lightfont}
+  {\end{itemize}}
+\newenvironment{techenv}
+  {\par\vspace{14pt}\noindent\colorbox{navy}\bgroup\begin{minipage}{\dimexpr\linewidth-2\fboxsep}
+   \vspace{4pt}{\color{accentlight}\spacedfont\scriptsize \techenvlabel}\par\vspace{2pt}
+   \color{sidetext}\footnotesize\lightfont
+   \def\row##1##2{{\color{white}\bfseries ##1\rowsep} ##2\par}}
+  {\vspace{3pt}\end{minipage}\egroup\par}
+
+% Page détaillée : marges 22 mm, pied de page centré
+\newenvironment{detailpage}
+  {\clearpage\noindent\begin{minipage}[t][\dimexpr\paperheight-12pt][t]{\paperwidth}
+   \vspace*{16mm}\hspace*{20mm}\begin{minipage}[t][\dimexpr\paperheight-28mm][t]{\dimexpr\paperwidth-40mm}
+   \justifying}
+  {\detailfooter\end{minipage}\end{minipage}}
+\providecommand{\justifying}{}

@@ -1,0 +1,144 @@
+% ----------------------------------------------------------------
+\begin{detailpage}
+\company{Guerbet}{Full Stack Developer}{11/2020 – 04/2026}
+\intro{First as a contractor and then as an employee, I strengthened the technical teams to build custom solutions in-house. My role covered the full project lifecycle: conceptualising, designing, implementing and deploying. With cross-functional skills (web, mobile, embedded/backend, CI/CD, infrastructure), I supported teams end to end, all the way to production.}
+
+\project{Contrast and care}{20 months}
+\tagline{Contrast media injection monitoring solution for the hospital ecosystem}
+{\small I designed and developed a web and mobile application built to integrate seamlessly into hospital infrastructures. The goal: improve traceability, safety and interoperability of medical data, notably through integration with the RIS (Radiology Information System) and standardised data exchange using HL7.\par}
+
+\keys
+\begin{details}
+\item Cross-platform applications
+\begin{subdetails}
+  \item Android application in Kotlin, with i18n (multilingual) support
+  \item Angular web application optimised for clinical use
+\end{subdetails}
+\item Security and access management
+\begin{subdetails}
+  \item Integrated Kong API Gateway to secure and manage API traffic
+  \item Configured OpenLDAP for centralised authentication
+  \item Built Lua plugins for Kong (security and request routing)
+\end{subdetails}
+\item DevOps and automation
+\begin{subdetails}
+  \item Azure DevOps CI/CD pipeline: automated builds, tests and deployments
+  \item Applied fixes from penetration tests, compliance with hospital cybersecurity requirements
+\end{subdetails}
+\end{details}
+
+\begin{techenv}
+\row{Languages}{Kotlin, Angular, Python, Java, Lua, Go}
+\row{Tools}{Android, Kong, OpenLDAP, Azure DevOps, Terraform, SonarQube}
+\row{Quality}{CI/CD, unit tests}
+\end{techenv}
+\end{detailpage}
+
+% ----------------------------------------------------------------
+\begin{detailpage}
+\runninghead{Guerbet · Full Stack Developer · 11/2020 – 04/2026}
+\project{Narwhal}{5 months · IBM Health partnership}
+\tagline{Turnkey solution for collecting and monitoring application logs (including AI solutions)}
+{\small I designed and deployed the company’s first Kubernetes project, intended to be integrated into the existing AI solution running on OpenShift (Red Hat). The platform centralises, analyses and visualises application logs in multi-site, multi-user environments.\par}
+
+\keys
+\begin{details}
+\item KPI dashboard for log visualisation
+\begin{subdetails}
+  \item Fluentd: log collection and processing
+  \item OpenSearch: search and analytics engine
+  \item Angular: user interface
+\end{subdetails}
+\item Backend
+\begin{subdetails}
+  \item API in NestJS (Node.js)
+  \item Keycloak integration (identity and access management)
+  \item OpenSearch integration for search and analytics
+  \item Kong as API Gateway: request handling and endpoint security
+\end{subdetails}
+\item Infrastructure automation
+\begin{subdetails}
+  \item Terraform scripts for application deployment
+  \item Infrastructure testing with Terratest (Go)
+\end{subdetails}
+\item Packaging and documentation
+\begin{subdetails}
+  \item Helm for packaging and managing Kubernetes releases
+  \item Automated documentation with Sphinx (maintenance, onboarding)
+\end{subdetails}
+\item CI/CD: OpenShift continuous integration and deployment pipeline
+\item Mentored an intern for 5 months: training and technical follow-up
+\end{details}
+
+\begin{techenv}
+\row{Logs \& search}{Fluentd, OpenSearch}
+\row{Front / back}{Angular, NestJS (Node.js)}
+\row{Security}{Keycloak, Kong}
+\row{Infra}{Kubernetes, OpenShift, Terraform, Terratest (Go), Helm}
+\row{Documentation}{Sphinx}
+\end{techenv}
+\end{detailpage}
+
+% ----------------------------------------------------------------
+\begin{detailpage}
+\runninghead{Guerbet · Full Stack Developer · 11/2020 – 04/2026}
+\project{Prostate AI}{6 months · IBM Health partnership}
+\tagline{Migration, development and OpenShift integration of an AI platform for prostate lesion detection}
+{\small To finalise a partnership with IBM Health, within a team of 4 (product owner, architect, DevOps), I modified, developed and integrated an AI solution for medical image analysis into an OpenShift environment. Goal: improve compatibility, performance and integration with DICOM standards, and prepare deployment in a cloud-native ecosystem.\par}
+
+\keys
+\begin{details}
+\item Technical migration
+\begin{subdetails}
+  \item Replaced a proprietary DICOM library with Pydicom / Highdicom, an open-source and maintainable solution
+\end{subdetails}
+\item DICOM objects for the platform
+\begin{subdetails}
+  \item DICOM SEG: image segmentation
+  \item DICOM SR: structured reports
+  \item DICOM GSPS: graphic annotations and presentation states
+  \item DICOM Parametric Map: parametric maps for quantitative analysis
+  \item DICOM Advanced Blending: advanced image fusion
+  \item Text overlay on images for annotation
+\end{subdetails}
+\item Updated unit tests to make the new features reliable
+\item Built OpenShift CI/CD pipelines: builds, tests and deployments
+\item Full integration of the solution into OpenShift, meeting security and performance constraints
+\end{details}
+
+\begin{techenv}
+\row{DICOM}{Pydicom, Highdicom — SEG, SR, GSPS, Parametric Map, Advanced Blending}
+\row{Language \& tests}{Python, Pytest, Unittest, Poetry}
+\row{Cloud \& CI/CD}{OpenShift, OpenShift pipelines}
+\end{techenv}
+\end{detailpage}
+
+% ----------------------------------------------------------------
+\begin{detailpage}
+\runninghead{Guerbet · Full Stack Developer · 11/2020 – 04/2026}
+\project{Nautilus}{24 months · international}
+\tagline{Design and development of a contrast media injector for MRI and CT}
+{\small Starting from a proof of concept, within a team of 6 developers, I designed and developed the first version of the injector. Responsible for the backend and the proxy injector, I worked in a Yocto embedded environment (Variscite board) with C++17 and Qt 5.15 then Qt 6, ensuring:\par}
+\begin{details}
+\item architecture design and system implementation;
+\item real-time communication between frontend and backend;
+\item compliance with specifications and system constraints (medical standards, performance).
+\end{details}
+
+\keys
+\begin{details}
+\item Integrated the CANopen protocol (microcanopen library) to communicate with peripherals
+\item Backend development in C++17, Qt 5.15 then Qt 6 (MDD regulation, class A)
+\item Inter-process communication via DDS (Data Distribution Service) and RPC
+\item Advanced debugging with GDB and memory analysis with Valgrind
+\item Unit tests with Google Test, and a real-time simulator for testing
+\item Coverage tests integrated into Azure DevOps CI/CD
+\item Stress tests with GTest to assess robustness under extreme conditions
+\end{details}
+
+\begin{techenv}
+\row{Languages}{C++17, Qt 6, Qt 5.15, Bash, Python}
+\row{System \& network}{Yocto, DDS (FastDDS), RPC, TCP, CANopen, Wireshark}
+\row{Quality}{GTest, Valgrind, GDB, Azure DevOps}
+\end{techenv}
+\end{detailpage}

@@ -5,9 +5,9 @@ Usage :  python3 site/build.py
 Produit  docs/index.html (FR), docs/en/index.html (EN), le logo et,
 s'ils existent, les PDF compilés (fr/cv.pdf, en/cv.pdf).
 
-Le parseur est volontairement simple : il lit cv.tex ligne par ligne et
-reconnaît les macros du modèle (\\contact, \\skillgroup, \\company,
-\\project, \\item, \\row, ...). Toute modification du CV se fait donc
+Le parseur est volontairement simple : il lit cv.tex en suivant les
+\\input{sections/...}, ligne par ligne, et reconnaît les macros du modèle
+(\\cvname, \\contact, \\skillgroup, \\company, \\project, \\item, \\row, ...). Toute modification du CV se fait donc
 uniquement dans les .tex, puis on relance ce script.
 """
 from __future__ import annotations
@@ -150,21 +150,34 @@ def macro(line: str, name: str, n: int) -> list[str] | None:
 
 
 # ------------------------------------------------------------------ Parsing du document
-def parse(path: Path) -> dict:
-    lines = path.read_text(encoding="utf-8").splitlines()
+def expand(path: Path, base: Path) -> list[str]:
+    """Lit un .tex en remplaçant récursivement les \\input{...} (chemins relatifs
+    au dossier de compilation `base`, comme le fait lualatex)."""
+    out = []
+    for line in path.read_text(encoding="utf-8").splitlines():
+        m = re.match(r"\s*\\input\{([^}]*)\}", line)
+        if m:
+            inc = base / m.group(1)
+            out += expand(inc if inc.suffix == ".tex" else inc.with_suffix(".tex"), base)
+        else:
+            out.append(line)
+    return out
+
+
+def parse(lines: list[str]) -> dict:
     body = lines[next(i for i, l in enumerate(lines) if l.startswith(r"\begin{document}")):]
     detail_start = next(i for i, l in enumerate(body) if l.startswith(r"\begin{detailpage}"))
 
     cv = {"name": [], "title": "", "summary": "", "stats": [], "side": [],
           "exp_title": "", "companies": []}
     section = None
-    for k, line in enumerate(body[:detail_start]):
-        if "fontsize{28}" in line:
-            cv["name"].append(tex(re.search(r"\\selectfont ([^}]*)\}", line).group(1)))
-        elif "fontsize{13}" in line:
-            cv["title"] = tex(re.search(r"\\selectfont (.*?)\}\\par", line).group(1))
-        elif line.startswith(r"{\lightfont\small\color{ink!85}"):
-            cv["summary"] = tex(body[k + 1])
+    for line in body[:detail_start]:
+        if a := macro(line, "cvname", 2):
+            cv["name"] = [tex(a[0]), tex(a[1])]
+        elif a := macro(line, "cvtitle", 1):
+            cv["title"] = tex(a[0])
+        elif a := macro(line, "cvsummary", 1):
+            cv["summary"] = tex(a[0])
         elif r"\stat" in line:
             for m in re.finditer(r"\\stat", line):
                 (opt, val, lab), _ = read_args(line, m.end(), 2)
@@ -178,7 +191,7 @@ def parse(path: Path) -> dict:
         elif a := macro(line, "sidesection", 1):
             section = {"title": tex(a[0]), "items": []}
             cv["side"].append(section)
-        elif r"\end{minipage}" in line:  # fin de la barre latérale de la page
+        elif re.match(r"\s*\}\{", line):  # \sidebarpage : fin de la barre latérale
             section = None
         elif section is None or not line.strip():
             continue
@@ -309,17 +322,16 @@ def render(cv: dict, labels: dict, keys_label: str, has_pdf: bool) -> str:
 
 def main() -> None:
     DOCS.mkdir(exist_ok=True)
-    shutil.copy(ROOT / "fr" / "logo.png", DOCS / "logo.png")
+    shutil.copy(ROOT / "commun" / "logo.png", DOCS / "logo.png")
     (DOCS / ".nojekyll").touch()
     for lang, labels in LANGS.items():
-        src = ROOT / lang / "cv.tex"
-        keys_label = re.search(r"\\newcommand\{\\keys\}\{\\keyhead\{(.*)\}\}",
-                               src.read_text(encoding="utf-8")).group(1)
+        lines = expand(ROOT / lang / "cv.tex", ROOT / lang)
+        keys_label = re.search(r"\\newcommand\{\\keyslabel\}\{(.*)\}", "\n".join(lines)).group(1)
         labels["out"].mkdir(parents=True, exist_ok=True)
         pdf_src, pdf_dst = ROOT / lang / "cv.pdf", labels["out"] / "cv.pdf"
         if pdf_src.exists():
             shutil.copy(pdf_src, pdf_dst)
-        page = render(parse(src), labels, tex(keys_label), pdf_dst.exists())
+        page = render(parse(lines), labels, tex(keys_label), pdf_dst.exists())
         (labels["out"] / "index.html").write_text(page, encoding="utf-8")
         print(f"{lang}: {labels['out'] / 'index.html'}")
 
