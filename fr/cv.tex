@@ -1,0 +1,733 @@
+% CV — Thierry ALLARD SAINT ALBIN
+% Compilation : lualatex cv.tex   (deux passes non nécessaires)
+% Police : Roboto (installée dans ~/.local/share/fonts)
+\documentclass[10pt,a4paper]{article}
+
+\usepackage[margin=0pt]{geometry}
+\usepackage{fontspec}
+\usepackage[french]{babel}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+
+% ---------------------------------------------------------------- Couleurs
+\definecolor{navy}{HTML}{1C2B3A}
+\definecolor{accent}{HTML}{1A968A}
+\definecolor{accentlight}{HTML}{6CC9BE}
+\definecolor{tint}{HTML}{E8F3F2}
+\definecolor{ink}{HTML}{1F2933}
+\definecolor{muted}{HTML}{7B8794}
+\definecolor{sidetext}{HTML}{C9D1D9}
+\definecolor{tagbg}{HTML}{2E4052}
+
+% ---------------------------------------------------------------- Polices
+\setmainfont{Roboto-Regular.ttf}[
+  BoldFont=Roboto-Bold.ttf,
+  ItalicFont=Roboto-LightItalic.ttf,
+  BoldItalicFont=Roboto-BoldItalic.ttf]
+\newfontfamily\lightfont{Roboto-Light.ttf}[ItalicFont=Roboto-LightItalic.ttf]
+\newfontfamily\mediumfont{Roboto-Medium.ttf}
+\newfontfamily\blackfont{Roboto-Black.ttf}
+\newfontfamily\spacedfont{Roboto-Bold.ttf}[LetterSpace=18]
+
+\color{ink}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\linespread{1.08}
+\pagestyle{empty}
+
+% ---------------------------------------------------------------- Listes
+\setlist[itemize,1]{label={\color{accent}\textbullet}, leftmargin=12pt,
+  labelsep=6pt, itemsep=1pt, topsep=2pt, parsep=0pt}
+\setlist[itemize,2]{label={\color{accent}\textendash}, leftmargin=14pt,
+  itemsep=0.5pt, topsep=1pt, parsep=0pt}
+
+% ---------------------------------------------------------------- Fond de la barre latérale (pages 1 et 2)
+\newlength{\sidew}\setlength{\sidew}{67mm}
+\newif\ifsidebar
+\AddToHook{shipout/background}{%
+  \ifsidebar
+    \put(0,0){\makebox(0,0)[tl]{\color{navy}\rule{\sidew}{\paperheight}}}%
+  \fi}
+
+% ================================================================
+%  Macros — barre latérale
+% ================================================================
+\newcommand{\sidesection}[1]{%
+  \par\vspace{14pt}%
+  {\color{white}\spacedfont\large\MakeUppercase{#1}}\par\vspace{4pt}%
+  {\color{accent}\rule{\linewidth}{0.8pt}}\par\vspace{8pt}}
+\newcommand{\sidelabel}[1]{%
+  {\color{accentlight}\spacedfont\scriptsize\MakeUppercase{#1}}\par\vspace{1pt}}
+\newcommand{\contact}[2]{%
+  \sidelabel{#1}{\color{sidetext}\lightfont\small #2}\par\vspace{6pt}}
+\newcommand{\skilltag}[1]{%
+  {\setlength{\fboxsep}{1.6pt}\colorbox{tagbg}{\color{white}\scriptsize\strut #1}}}
+\newcommand{\skillgroup}[2]{%
+  \sidelabel{#1}{\raggedright\lineskip=3pt #2\par}\vspace{7pt}}
+\newcommand{\formation}[3]{% année, diplôme, école
+  \sidelabel{#1}%
+  {\color{white}\mediumfont\small\raggedright #2\par}%
+  {\color{sidetext}\lightfont\small #3\par}\vspace{7pt}}
+\newcommand{\reference}[3]{% nom, poste, mail
+  {\color{white}\bfseries\small #1\par}%
+  {\color{sidetext}\lightfont\scriptsize\raggedright #2\par}%
+  {\color{accentlight}\lightfont\scriptsize\href{mailto:#3}{#3}\par}\vspace{6pt}}
+
+% ================================================================
+%  Macros — colonne principale (pages 1 et 2)
+% ================================================================
+\newcommand{\mainsection}[1]{%
+  \par\vspace{12pt}%
+  {\spacedfont\large\MakeUppercase{#1}}\par\vspace{3pt}%
+  {\color{ink}\rule{\linewidth}{0.5pt}}\par\vspace{10pt}}
+\newcommand{\job}[3]{% entreprise, dates, poste
+  \par\vspace{6pt}%
+  {\bfseries\large #1}\hfill{\color{accent}\bfseries #2}\par\vspace{1pt}%
+  {\color{accent}\mediumfont #3}\par\vspace{3pt}}
+\newcommand{\jobdesc}[1]{{\itshape\color{ink!75} #1\par}\vspace{3pt}}
+\newcommand{\sub}[2]{% projet, durée
+  \par\vspace{4pt}{\bfseries #1}%
+  \if\relax\detokenize{#2}\relax\else~{\color{muted}\itshape\small·~#2}\fi\par}
+\newcommand{\subdesc}[1]{{\itshape\small\color{muted}#1\par}}
+\newcommand{\envline}[1]{%
+  \par\vspace{3pt}{\scriptsize\color{muted}\textbf{Environnement :} {\lightfont #1}\par}\vspace{8pt}}
+\newcommand{\stat}[3][]{% [note], valeur, légende
+  \colorbox{tint}{\begin{minipage}[t][16mm][t]{37mm}\centering
+    \vspace{2pt}{\color{accent}\bfseries\Large #2}\par
+    {\scriptsize\color{muted} #3\par}%
+    \if\relax\detokenize{#1}\relax\else{\fontsize{6.5}{8}\selectfont\color{muted}#1\par}\fi
+  \end{minipage}}}
+
+% ================================================================
+%  Macros — CV détaillé
+% ================================================================
+\newcounter{detailpage}\setcounter{detailpage}{2}
+\newcommand{\detailfooter}{%
+  \vfill
+  {\centering\scriptsize\color{muted}\lightfont
+   Thierry Allard Saint Albin · CV détaillé · \thepage\par}\vspace{10mm}}
+\newcommand{\runninghead}[1]{%
+  {\color{muted}\spacedfont\scriptsize\MakeUppercase{#1}}\par\vspace{2pt}%
+  {\color{muted!40}\rule{\linewidth}{0.4pt}}\par\vspace{14pt}}
+\newcommand{\company}[3]{% entreprise, poste, dates
+  {\color{accent}\rule{\linewidth}{2mm}}\par\vspace{6pt}%
+  {\blackfont\fontsize{20}{24}\selectfont #1}\par\vspace{6pt}%
+  {\color{accent}\mediumfont #2\hfill #3}\par\vspace{3pt}%
+  {\color{ink}\rule{\linewidth}{0.4pt}}\par\vspace{10pt}}
+\newcommand{\intro}[1]{%
+  \colorbox{tint}{\begin{minipage}{\dimexpr\linewidth-2\fboxsep}
+    \vspace{6pt}{\itshape\small #1\par}\vspace{6pt}\end{minipage}}\par\vspace{16pt}}
+\newcommand{\project}[2]{% nom, sous-ligne
+  \par\vspace{6pt}{\bfseries\fontsize{14}{17}\selectfont #1}\par\vspace{3pt}%
+  \if\relax\detokenize{#2}\relax\else
+    {\color{accent}\spacedfont\scriptsize\MakeUppercase{#2}}\par\vspace{6pt}\fi}
+\newcommand{\tagline}[1]{{\itshape\color{muted}\fontsize{11}{14}\selectfont #1\par}\vspace{6pt}}
+\newcommand{\keyhead}[1]{%
+  \par\vspace{12pt}{\color{accent}\spacedfont\scriptsize\MakeUppercase{#1}}\par\vspace{4pt}}
+\newcommand{\keys}{\keyhead{Responsabilités et réalisations clés}}
+% Sous-puces en plus petit et plus léger, comme l'original
+\newenvironment{details}
+  {\begin{itemize}\small}
+  {\end{itemize}}
+\newenvironment{subdetails}
+  {\begin{itemize}\footnotesize\lightfont}
+  {\end{itemize}}
+\newenvironment{techenv}
+  {\par\vspace{14pt}\noindent\colorbox{navy}\bgroup\begin{minipage}{\dimexpr\linewidth-2\fboxsep}
+   \vspace{4pt}{\color{accentlight}\spacedfont\scriptsize ENVIRONNEMENT TECHNIQUE}\par\vspace{2pt}
+   \color{sidetext}\footnotesize\lightfont
+   \def\row##1##2{{\color{white}\bfseries ##1 :} ##2\par}}
+  {\vspace{3pt}\end{minipage}\egroup\par}
+
+% Page détaillée : marges 22 mm, pied de page centré
+\newenvironment{detailpage}
+  {\clearpage\noindent\begin{minipage}[t][\dimexpr\paperheight-12pt][t]{\paperwidth}
+   \vspace*{16mm}\hspace*{20mm}\begin{minipage}[t][\dimexpr\paperheight-28mm][t]{\dimexpr\paperwidth-40mm}
+   \justifying}
+  {\detailfooter\end{minipage}\end{minipage}}
+\providecommand{\justifying}{}
+
+\begin{document}
+
+% ################################################################
+%  PAGE 1
+% ################################################################
+\sidebartrue
+\noindent
+\begin{minipage}[t][\dimexpr\paperheight-12pt][t]{\sidew}
+\vspace*{12mm}\hspace*{7mm}%
+\begin{minipage}[t]{53mm}
+  \includegraphics[width=21mm]{logo.png}\par
+  \vspace{2pt}
+  \sidesection{Contact}
+  \contact{Âge}{37 ans · Permis B}
+  \contact{Ville}{Saint-Ouen-sur-Seine (France)}
+  \contact{GitHub}{\href{https://github.com/tasa95}{github.com/tasa95}}
+
+  \sidesection{Compétences}
+  \skillgroup{Embarqué \& logiciel}{\skilltag{C++17} \skilltag{Qt 5/6} \skilltag{C} \skilltag{Python} \skilltag{.NET / C\#} \skilltag{CANopen} \skilltag{DDS} \skilltag{Rust}}
+  \skillgroup{Web}{\skilltag{Angular} \skilltag{Node.js} \skilltag{CSS3} \skilltag{WebRTC} \skilltag{RabbitMQ} \skilltag{Leptos}}
+  \skillgroup{Mobile}{\skilltag{Android (Kotlin)}}
+  \skillgroup{DevOps \& Cloud}{\skilltag{Kubernetes} \skilltag{OpenShift} \skilltag{Helm} \skilltag{Terraform} \skilltag{Azure DevOps} \skilltag{Docker} \skilltag{Kong} \skilltag{Keycloak} \skilltag{Proxmox} \skilltag{SonarQube} \skilltag{Tryvi} \skilltag{Syft} \skilltag{Ansible}}
+  \skillgroup{Données}{\skilltag{PostgreSQL} \skilltag{MySQL} \skilltag{MongoDB} \skilltag{OpenSearch}}
+  \skillgroup{IoT}{\skilltag{Arduino} \skilltag{Raspberry Pi} \skilltag{LinkIt One} \skilltag{MQTT} \skilltag{LoRa} \skilltag{GSM}}
+  \skillgroup{Santé}{\skilltag{DICOM} \skilltag{Norme MDD}}
+  \skillgroup{Systèmes}{\skilltag{Debian / Linux} \skilltag{macOS} \skilltag{Windows}}
+  \skillgroup{Cybersécurité}{\skilltag{Kali} \skilltag{Burp}}
+
+  \sidesection{Langues}
+  {\color{white}\small\textbf{Anglais} {\color{sidetext}\lightfont — Courant — TOEIC 830}\par
+   \vspace{2pt}\textbf{Espagnol} {\color{sidetext}\lightfont — Scolaire}\par}
+\end{minipage}
+\end{minipage}%
+\hspace{9mm}%
+\begin{minipage}[t][\dimexpr\paperheight-12pt][t]{128mm}
+\vspace*{10mm}
+{\lightfont\fontsize{28}{32}\selectfont Thierry}\par\vspace{2pt}
+{\bfseries\fontsize{28}{32}\selectfont ALLARD SAINT ALBIN}\par\vspace{10pt}
+{\color{accent}\mediumfont\fontsize{13}{16}\selectfont Développeur Full Stack · IoT}\par\vspace{8pt}
+{\lightfont\small\color{ink!85}
+Développeur Full Stack \& IoT avec plus de 10 ans d’expérience : backend embarqué C++/Qt sur dispositif médical, applications web et mobile, infrastructure Kubernetes/OpenShift et CI/CD. Habitué aux environnements réglementés (santé, norme MDD, sécurité) et aux équipes internationales.\par}
+\vspace{8pt}
+\noindent\stat{10+}{ans d’expérience}\hfill
+\stat{5 ans}{dans le médical}\hfill
+\stat[* mobilité et objet connecté\\ * expert en cybersécurité des\\ systèmes d’information]{2}{master}\par
+
+\mainsection{Expérience}
+\job{Guerbet}{11/2020 – 04/2026}{Développeur Full Stack {\color{ink}—} imagerie médicale}
+\jobdesc{\small Prestataire puis salarié : conception et livraison de solutions sur mesure, de la conception à la mise en production.}
+
+\sub{Contrast and care}{20 mois}
+\subdesc{Suivi patient pendant l’injection de produit de contraste, relié aux injecteurs et au RIS.}
+\begin{details}
+  \item Applications web Angular et Android Kotlin (i18n)
+  \item Kong API Gateway comme IAM avec OpenLDAP, plugins Lua
+  \item CI Azure DevOps, correctifs de sécurité suite aux tests d’intrusion
+\end{details}
+
+\sub{Narwhal}{5 mois}
+\subdesc{Dashboard de KPI clé en main pour une plateforme IA (partenariat IBM Health).}
+\begin{details}
+  \item Fluentd, OpenSearch, Angular et backend NestJS ; Keycloak et Kong
+  \item Terraform + Terratest, packaging Helm, doc Sphinx, CI/CD OpenShift
+  \item Encadrement d’un stagiaire
+\end{details}
+
+\sub{Prostate IA}{6 mois}
+\subdesc{Plateforme IA de détection de lésions prostatiques.}
+\begin{details}
+  \item Migration d’une librairie DICOM propriétaire vers Pydicom / Highdicom
+  \item Objets DICOM SEG, SR, GSPS, Parametric Map, Advanced Blending
+  \item Tests unitaires et CI/CD OpenShift
+\end{details}
+
+\sub{Nautilus}{24 mois · international}
+\subdesc{Backend d’un injecteur de produit de contraste (IRM / scanner).}
+\begin{details}
+  \item Backend C++17 / Qt (MDD classe A) sous Yocto, bus CANopen
+  \item Communication DDS et RPC, simulateur temps réel
+  \item GDB, Valgrind, GTest (unitaires et stress), couverture en CI Azure
+\end{details}
+\envline{Kotlin, Angular, Kong, Lua, Azure, Terraform, Go, Helm, Kubernetes, OpenShift, Python, Keycloak, OpenSearch, DICOM, C++, FastDDS, Valgrind, GDB, SonarQube}
+\end{minipage}
+\clearpage
+
+% ################################################################
+%  PAGE 2
+% ################################################################
+\noindent
+\begin{minipage}[t][\dimexpr\paperheight-12pt][t]{\sidew}
+\vspace*{8mm}\hspace*{7mm}%
+\begin{minipage}[t]{53mm}
+  \sidesection{Formation \& prix}
+  \formation{2026}{Expert en cybersécurité des systèmes d’information (RNCP – 7)}{Securesphere}
+  \formation{2015 – 2016}{Master Mobilité et Objets Connectés (MOC)}{ESGI Paris}
+  \formation{2015}{Gagnant du hackathon MirrorLink}{BeMyApp}
+  \formation{2013}{Bachelor Informatique}{Ingesup Paris}
+  \formation{2012}{Licence pro TAIS — Techniques et activités de l’image et du son}{Ingémedia Toulon}
+  \formation{2012}{DUT Informatique, génie logiciel}{Université Paris 13}
+
+  \sidesection{Références}
+  {\color{sidetext}\lightfont\small Disponibles sur demande.\par}
+
+  \sidesection{Passions}
+  {\raggedright\lineskip=3pt \skilltag{Beatmaking} \skilltag{Basket-ball} \skilltag{Voyages} \skilltag{Jeux de rôle} \skilltag{Jeux de société} \skilltag{Jeux vidéo}\par}
+\end{minipage}
+\end{minipage}%
+\hspace{9mm}%
+\begin{minipage}[t][\dimexpr\paperheight-12pt][t]{128mm}
+\vspace*{5mm}
+\mainsection{Expérience (suite)}
+\job{Eridanis}{09/2019 – 11/2020}{Développeur Full Stack IoT}
+\sub{Mobistreet}{9 mois}
+\subdesc{Plateforme de mobilité verte : location de trottinettes électriques en entreprise.}
+\begin{details}
+  \item Application Angular de gestion de flotte
+  \item Backend Python sur l’ERP Odoo ; embarqué Raspberry Pi et Arduino
+\end{details}
+\sub{Projets internes}{}
+\begin{details}
+  \item CRM sur Odoo pour un client au Brésil
+  \item Application WebRTC pour lunettes connectées
+\end{details}
+\envline{Angular, Android, Java, Python, Odoo, Orion Broker, RabbitMQ, GitLab CI, Docker}
+
+\job{Orange}{02/2017 – 07/2019}{Chef de projet IoT (mission)}
+\jobdesc{\small Gestion de projets IoT et développement de prototypes pour promouvoir les solutions Orange.}
+\begin{details}
+  \item Gestion du projet humidimètre connecté : spécifications, planning, cahier de test
+  \item Application WPF de test du bouton connecté Orange (LoRa, GSM, BLE)
+  \item Démonstrateurs IoT pour le Mobile World Congress 2017 (Live Booster, MQTT)
+  \item Tests de certification, amélioration de la librairie IoT, benchmark MQTT
+\end{details}
+\envline{C++, Arduino, JavaScript, C\# / .NET, GSM, LoRa, MQTT}
+
+\job{Consort NT}{09/2016 – 01/2017}{Consultant IoT (CDI)}
+\begin{details}
+  \item Benchmarks et chiffrages de solutions IoT et de trackers GPS (Sigfox)
+  \item Prise en main de ThingWorx (PTC) et Bluemix (IBM)
+\end{details}
+\envline{ThingWorx, Bluemix, Sigfox, Raspberry Pi}
+
+\job{CGI France}{02/2015 – 07/2016}{Analyste programmeur SharePoint (alternance)}
+\begin{details}
+  \item TMA de l’intranet du ministère de l’Éducation nationale
+  \item Workflows et WebParts en C\#, ASP et JavaScript
+\end{details}
+\envline{.NET, C\#, SharePoint, TFS, SQL Server}
+
+\job{Banque de France}{09/2013 – 09/2014}{Développeur web (alternance)}
+\begin{details}
+  \item Mise à jour du site et intégration de nouveaux sous-sites sous Typo3
+  \item Évolution de plugins
+\end{details}
+\envline{Typo3, HTML, CSS3, JavaScript}
+
+\job{Fitness France}{01/2012 – 07/2012}{Développeur web (stage)}
+\begin{details}
+  \item Système de parrainage, refonte complète du back-office
+\end{details}
+\envline{PHP5, HTML5, CSS3, MySQL}
+
+\job{CapitalData}{10/2011 – 12/2011}{Développeur web (stage)}
+\begin{details}
+  \item Scripts de migration de données, statistiques de campagnes emailing
+\end{details}
+\envline{PHP, SQL, MySQL}
+\vspace{6pt}
+{\color{accent}\rule{\linewidth}{1pt}}
+\end{minipage}
+\clearpage
+\sidebarfalse
+
+% ################################################################
+%  CV DÉTAILLÉ — pages 3 à 14
+% ################################################################
+
+% ---------------------------------------------------------------- 3
+\begin{detailpage}
+\company{Guerbet}{Développeur Full Stack}{11/2020 – 04/2026}
+\intro{En tant que prestataire puis salarié, j’ai renforcé les équipes techniques pour développer en interne des solutions sur mesure. Mon rôle couvrait tout le cycle de vie des projets : conceptualiser, concevoir, implémenter et déployer. Grâce à des compétences transversales (web, mobile, embarqué/backend, CI/CD, infrastructure), j’ai accompagné les équipes de bout en bout, jusqu’à la mise en production.}
+
+\project{Contrast and care}{20 mois}
+\tagline{Solution de suivi des injections de produit de contraste pour l’écosystème hospitalier}
+{\small J’ai conçu et développé une application web et mobile destinée à s’intégrer de manière fluide dans les infrastructures hospitalières. L’objectif : faciliter la traçabilité, la sécurité et l’interopérabilité des données médicales, notamment via l’intégration au RIS (Radiology Information System) et la transmission normalisée des données en HL7.\par}
+
+\keys
+\begin{details}
+  \item Applications multiplateformes
+  \begin{subdetails}
+    \item Application Android en Kotlin, avec support i18n (multilingue)
+    \item Application web Angular optimisée pour un usage en milieu clinique
+  \end{subdetails}
+  \item Sécurité et gestion des accès
+  \begin{subdetails}
+    \item Intégration de Kong API Gateway pour sécuriser et gérer les flux d’API
+    \item Configuration d’OpenLDAP pour l’authentification centralisée
+    \item Création de plugins Lua pour Kong (sécurité et routage des requêtes)
+  \end{subdetails}
+  \item DevOps et automatisation
+  \begin{subdetails}
+    \item Pipeline CI/CD Azure DevOps : builds, tests et déploiements automatisés
+    \item Application des correctifs issus des tests d’intrusion, conformité aux exigences de cybersécurité hospitalières
+  \end{subdetails}
+\end{details}
+
+\begin{techenv}
+  \row{Langages}{Kotlin, Angular, Python, Java, Lua, Go}
+  \row{Outils}{Android, Kong, OpenLDAP, Azure DevOps, Terraform, SonarQube}
+  \row{Qualité}{CI/CD, tests unitaires}
+\end{techenv}
+\end{detailpage}
+
+% ---------------------------------------------------------------- 4
+\begin{detailpage}
+\runninghead{Guerbet · Développeur Full Stack · 11/2020 – 04/2026}
+\project{Narwhal}{5 mois · partenariat IBM Health}
+\tagline{Solution clé en main de collecte et d’observation des logs d’applications (dont les solutions IA)}
+{\small J’ai conçu et déployé le premier projet Kubernetes de l’entreprise, destiné à être intégré à la solution IA existante sous OpenShift (Red Hat). La plateforme centralise, analyse et visualise les logs d’applications dans des environnements multi-sites et multi-utilisateurs.\par}
+
+\keys
+\begin{details}
+  \item Tableau de bord de KPI pour la visualisation des logs
+  \begin{subdetails}
+    \item Fluentd : collecte et traitement des logs
+    \item OpenSearch : moteur de recherche et d’analyse
+    \item Angular : interface utilisateur
+  \end{subdetails}
+  \item Backend
+  \begin{subdetails}
+    \item API en NestJS (Node.js)
+    \item Intégration de Keycloak (gestion des identités et des accès)
+    \item Intégration d’OpenSearch pour la recherche et l’analyse
+    \item Kong comme API Gateway : gestion des requêtes et sécurisation des endpoints
+  \end{subdetails}
+  \item Automatisation de l’infrastructure
+  \begin{subdetails}
+    \item Scripts Terraform pour le déploiement de l’application
+    \item Tests d’infrastructure avec Terratest (Go)
+  \end{subdetails}
+  \item Packaging et documentation
+  \begin{subdetails}
+    \item Helm pour le packaging et la gestion des releases Kubernetes
+    \item Documentation automatisée avec Sphinx (maintenance, onboarding)
+  \end{subdetails}
+  \item CI/CD : pipeline OpenShift d’intégration et de déploiement continus
+  \item Encadrement d’un stagiaire pendant 5 mois : formation et suivi technique
+\end{details}
+
+\begin{techenv}
+  \row{Logs \& recherche}{Fluentd, OpenSearch}
+  \row{Front / back}{Angular, NestJS (Node.js)}
+  \row{Sécurité}{Keycloak, Kong}
+  \row{Infra}{Kubernetes, OpenShift, Terraform, Terratest (Go), Helm}
+  \row{Documentation}{Sphinx}
+\end{techenv}
+\end{detailpage}
+
+% ---------------------------------------------------------------- 5
+\begin{detailpage}
+\runninghead{Guerbet · Développeur Full Stack · 11/2020 – 04/2026}
+\project{Prostate IA}{6 mois · partenariat IBM Health}
+\tagline{Migration, développement et intégration sous OpenShift d’une plateforme IA de détection de lésions prostatiques}
+{\small Pour finaliser un partenariat avec IBM Health, au sein d’une équipe de 4 personnes (product owner, architecte, DevOps), j’ai modifié, développé et intégré une solution d’intelligence artificielle d’analyse d’images médicales dans un environnement OpenShift. Objectif : améliorer la compatibilité, la performance et l’intégration avec les standards DICOM, et préparer le déploiement dans un écosystème cloud-native.\par}
+
+\keys
+\begin{details}
+  \item Migration technique
+  \begin{subdetails}
+    \item Remplacement d’une bibliothèque DICOM propriétaire par Pydicom / Highdicom, solution open source et maintenable
+  \end{subdetails}
+  \item Objets DICOM pour la plateforme
+  \begin{subdetails}
+    \item DICOM SEG : segmentation des images
+    \item DICOM SR : rapports structurés
+    \item DICOM GSPS : annotations graphiques et états de présentation
+    \item DICOM Parametric Map : cartes paramétriques pour l’analyse quantitative
+    \item DICOM Advanced Blending : fusion avancée d’images
+    \item Incrustation de texte sur les images pour l’annotation
+  \end{subdetails}
+  \item Mise à jour des tests unitaires pour fiabiliser les nouvelles fonctionnalités
+  \item Création de pipelines CI/CD OpenShift : builds, tests et déploiements
+  \item Intégration complète de la solution dans OpenShift, dans le respect des contraintes de sécurité et de performance
+\end{details}
+
+\begin{techenv}
+  \row{DICOM}{Pydicom, Highdicom — SEG, SR, GSPS, Parametric Map, Advanced Blending}
+  \row{Langage \& tests}{Python, Pytest, Unittest, Poetry}
+  \row{Cloud \& CI/CD}{OpenShift, pipelines OpenShift}
+\end{techenv}
+\end{detailpage}
+
+% ---------------------------------------------------------------- 6
+\begin{detailpage}
+\runninghead{Guerbet · Développeur Full Stack · 11/2020 – 04/2026}
+\project{Nautilus}{24 mois · international}
+\tagline{Conception et développement d’un injecteur de produit de contraste pour IRM et scanner}
+{\small À partir d’un proof of concept, au sein d’une équipe de 6 développeurs, j’ai conçu et développé la première version de l’injecteur. Responsable du backend et de l’injecteur proxy, j’ai travaillé en environnement embarqué Yocto (carte Variscite) avec C++17 et Qt 5.15 puis Qt 6, en assurant :\par}
+\begin{details}
+  \item la conception de l’architecture et l’implémentation du système ;
+  \item la communication temps réel entre le frontend et le backend ;
+  \item le respect des spécifications et des contraintes système (normes médicales, performance).
+\end{details}
+
+\keys
+\begin{details}
+  \item Intégration du protocole CANopen (librairie microcanopen) pour la communication avec les périphériques
+  \item Développement backend en C++17, Qt 5.15 puis Qt 6 (norme MDD, classe A)
+  \item Communication inter-processus via DDS (Data Distribution Service) et RPC
+  \item Debug avancé avec GDB et analyse mémoire avec Valgrind
+  \item Tests unitaires avec Google Test, et simulateur temps réel pour les tests
+  \item Tests de couverture intégrés à la CI/CD Azure DevOps
+  \item Tests de stress avec GTest pour évaluer la robustesse en conditions extrêmes
+\end{details}
+
+\begin{techenv}
+  \row{Langages}{C++17, Qt 6, Qt 5.15, Bash, Python}
+  \row{Système \& réseau}{Yocto, DDS (FastDDS), RPC, TCP, CANopen, Wireshark}
+  \row{Qualité}{GTest, Valgrind, GDB, Azure DevOps}
+\end{techenv}
+\end{detailpage}
+
+% ---------------------------------------------------------------- 7
+\begin{detailpage}
+\company{Eridanis}{Développeur Full Stack IoT}{09/2019 – 11/2020}
+\intro{Au sein d’une équipe full stack, j’apportais mon expertise et ma rigueur pour conceptualiser, implémenter et déployer des solutions conteneurisées (Docker).}
+
+\project{Mobistreet}{9 mois}
+\tagline{Industrialisation d’un POC de mobilité verte pour une startup}
+{\small J’ai participé à l’industrialisation d’un proof of concept dédié à la mobilité verte. La solution, d’abord basée sur des armoires connectées et des capteurs, facilitait les déplacements des employés entre domicile et sites de l’entreprise. Des trottinettes connectées ont ensuite enrichi l’offre.\par}
+
+\keys
+\begin{details}
+  \item Application Angular de gestion de la flotte de trottinettes électriques, pour les utilisateurs et les administrateurs
+  \item Backend Python intégré à Odoo
+  \begin{subdetails}
+    \item Logistique des trottinettes : localisation, état, maintenance
+    \item Données des utilisateurs et des trajets
+    \item Interconnexion avec les capteurs et les armoires connectées
+  \end{subdetails}
+  \item Développement embarqué
+  \begin{subdetails}
+    \item Python sur Raspberry Pi : traitement local des données et communication serveur
+    \item C++ sur Arduino : pilotage des capteurs et interaction avec les trottinettes
+  \end{subdetails}
+\end{details}
+
+\begin{techenv}
+  \row{Langages}{C++, Python}
+  \row{Front / ERP}{Angular, Odoo}
+  \row{Communication}{RabbitMQ, GSM}
+  \row{Matériel}{Raspberry Pi, Arduino, capteurs IoT, armoires et trottinettes connectées}
+\end{techenv}
+\end{detailpage}
+
+% ---------------------------------------------------------------- 8
+\begin{detailpage}
+\runninghead{Eridanis · Développeur Full Stack IoT · 09/2019 – 11/2020}
+\project{Projets internes}{POC}
+\tagline{Lunettes connectées et CRM}
+
+\keyhead{Lunettes connectées — solution d’assistance}
+{\small Démarche complète de prospection, tests, conceptualisation et conception d’une application d’assistance exploitant des lunettes intelligentes pour des usages professionnels.\par}
+\begin{details}
+  \item Application WebRTC dédiée aux lunettes
+  \begin{subdetails}
+    \item Transmission en temps réel des flux vidéo et audio
+    \item Interaction intuitive entre l’utilisateur et les lunettes
+  \end{subdetails}
+  \item Applications complémentaires
+  \begin{subdetails}
+    \item Application Angular de contrôle et de gestion depuis un navigateur
+    \item Application Android pour un usage mobile
+  \end{subdetails}
+\end{details}
+
+\keyhead{CRM sur Odoo (ERP)}
+{\small Pour un POC de vente de produits destiné à un client basé au Brésil, j’ai conçu et développé un CRM personnalisé sur Odoo (Python 3), adapté à ses besoins de gestion de la relation client et intégré à ses processus métiers.\par}
+
+\begin{techenv}
+  \row{Langages}{Angular, Android, Java, Python}
+  \row{Outils}{Odoo, Orion Broker, RabbitMQ, GitLab CI, Docker, WebRTC}
+\end{techenv}
+\end{detailpage}
+
+% ---------------------------------------------------------------- 9
+\begin{detailpage}
+\company{Orange}{Chef de projet IoT (mission)}{02/2017 – 07/2019}
+\intro{Gestion de projets IoT, aide à l’élaboration d’objets connectés grâce aux outils internes et développement de POC autour du kit IoT Orange.}
+
+\project{Gestion de projet \& kit IoT}{}
+\tagline{Humidimètre connecté et kit de démonstration Live Booster}
+
+\keyhead{Gestion de projet IoT — humidimètre connecté}
+\begin{details}
+  \item Rédaction des spécifications et du cahier de test
+  \item Planification du projet et gestion des contacts
+  \item Benchmark de prototypes
+  \item Présentation et démonstration du prototype
+\end{details}
+
+\keyhead{Kit de démonstration IoT}
+\begin{details}
+  \item Tests développeur / maker du prototype Live Booster
+  \item Tests et amélioration de la librairie IoT SoftBox
+  \item Aide à la conception d’un kit de développement lié au Live Booster, puis de la version 2.0
+  \item Benchmark des bibliothèques MQTT des concurrents
+  \item Tests de produits IoT et écriture de tests de certification
+\end{details}
+
+\begin{techenv}
+  \row{Technologies}{Arduino, Live Booster, LinkIt One, MQTT}
+\end{techenv}
+\end{detailpage}
+
+% ---------------------------------------------------------------- 10
+\begin{detailpage}
+\runninghead{Orange · Chef de projet IoT (mission) · 02/2017 – 07/2019}
+\project{Bouton connecté Orange}{}
+\tagline{Application WPF de test du bouton connecté (LoRa, GSM, BLE)}
+
+\keys
+\begin{details}
+  \item Pilotage du module GSM SIM800 via port USB et commandes AT
+  \begin{subdetails}
+    \item Appels, envoi de SMS et communication data
+    \item Gestion des accusés de réception des SMS
+  \end{subdetails}
+  \item Tests du bouton
+  \begin{subdetails}
+    \item Via le module GSM et l’envoi de SMS
+    \item Envoi de commandes LoRa et de SMS via l’API Orange Button
+    \item Tests des fonctionnalités BLE (beacon)
+  \end{subdetails}
+  \item Campagnes de test
+  \begin{subdetails}
+    \item Modes manuel et automatique
+    \item Gestion du temps limite d’un test et de la temporisation entre deux tests
+    \item Lecture de fichiers Excel et CSV, affichage et gestion d’une grille de test
+  \end{subdetails}
+  \item Logs et résultats
+  \begin{subdetails}
+    \item Sauvegarde automatique des logs
+    \item Export des résultats en CSV et des logs en texte
+    \item Gestion des erreurs et affichage en boîte de dialogue
+    \item Écran de débogage GSM, LoRa et SMS
+  \end{subdetails}
+\end{details}
+
+\begin{techenv}
+  \row{Technologies}{C\#, .NET, WPF, LoRa, SMS, Bluetooth, XML}
+\end{techenv}
+\end{detailpage}
+
+% ---------------------------------------------------------------- 11
+\begin{detailpage}
+\runninghead{Orange · Chef de projet IoT (mission) · 02/2017 – 07/2019}
+\project{Démonstrateurs IoT}{Mobile World Congress 2017}
+\tagline{Prototypes autour du Live Booster d’Orange présentés à Barcelone}
+
+\keyhead{Serre connectée}
+\begin{details}
+  \item Carte Arduino Mega, prise en main puis adaptation de la librairie TinyGSM (MQTT)
+  \item Envoi des données en GSM vers Live Objects et souscription aux topics
+  \item Amélioration de l’application web (JavaScript) : règles de fonctionnement, statut du prototype, données des capteurs
+\end{details}
+
+\keyhead{Grue Playmobil connectée}
+\begin{details}
+  \item Pilotage de la grue et des moteurs en MQTT et GSM
+  \item Remontée des données environnementales (lumière, humidité, température)
+  \item Lecture de cartes RFID Mifare et remontée de la dernière carte lue
+  \item Synchronisation de la position de la grue avec des interrupteurs ILS
+  \item Schématisation électronique et adaptation de l’application web
+\end{details}
+
+\keyhead{Et aussi}
+\begin{details}
+  \item Présentation et démonstration des prototypes
+  \item Veille technologique
+\end{details}
+
+\begin{techenv}
+  \row{Technologies}{Arduino, Grove, C++, Git, MQTT, HTTP, CSS, Bootstrap, GSM}
+\end{techenv}
+\end{detailpage}
+
+% ---------------------------------------------------------------- 12
+\begin{detailpage}
+\company{Consort NT}{Consultant IoT (CDI)}{09/2016 – 01/2017}
+\intro{Consultant IoT au sein d’une entreprise de conseil.}
+
+\keys
+\begin{details}
+  \item Benchmark de solutions IoT de mesure de température, pression et humidité (10 jours)
+  \item Chiffrage d’une solution complète basée sur la technologie Libelium (7 jours)
+  \item Formation ThingWorx (PTC) et création de dashboards (20 jours)
+  \item Prise en main de Bluemix (IBM) avec Raspberry Pi et Sense HAT
+  \item Prise de contact avec la société Fidzup pour un projet interne (15 jours)
+  \item Benchmark et chiffrage d’un bouton connecté pour la Société Générale (20 jours)
+  \item Benchmark d’un tracker GPS Sigfox (5 jours) ; test du tracker Sensolus et de son API (10 jours)
+  \item Benchmark de plateformes IoT (15 jours) et chiffrage de solutions IoT internes
+  \item Veille technologique et animation de la communauté « objets connectés » sur Yammer
+\end{details}
+
+\begin{techenv}
+  \row{Technologies}{ThingWorx, JavaScript, Bluemix, Sigfox, GPS}
+\end{techenv}
+\end{detailpage}
+
+% ---------------------------------------------------------------- 13
+\begin{detailpage}
+\company{CGI France}{Analyste programmeur SharePoint (alternance)}{02/2015 – 07/2016}
+\intro{Projet en régie : développement et maintenance de l’intranet du ministère de l’Éducation nationale.}
+
+\keys
+\begin{details}
+  \item Création et évolution de workflows de droits d’accès en C\#, JavaScript et ASP (7 mois)
+  \item Création d’une WebPart de parcours de listes de documents (3 semaines)
+  \item Modification de la récupération et de l’affichage de l’utilisateur courant (1 semaine)
+  \item Modification du comportement d’un workflow (3 jours) et de ses envois d’e-mails (1 jour)
+  \item Résolution de bugs en TMA (1 an et demi), suivi des temps dans TFS
+  \item Rédaction de spécifications techniques et d’études d’innovation
+\end{details}
+
+\begin{techenv}
+  \row{Technologies}{SharePoint, ASP, C\#, SQL Server, JavaScript, Selenium, TFS, IIS, XML}
+\end{techenv}
+
+\vspace{18mm}
+\company{Banque de France}{Développeur web (alternance)}{09/2013 – 09/2014}
+\intro{Au sein du service communication : mise à jour du site et développement de nouveaux sous-sites.}
+
+\keys
+\begin{details}
+  \item Mise à jour du site internet de la Banque de France sous Typo3 (1 an)
+  \item Création et mise à jour de sous-sites (6 mois)
+  \item Modification du comportement de plugins en JavaScript et HTML (1 mois)
+  \item Mise en place d’une procédure de création de site Typo3 (2 semaines)
+\end{details}
+
+\begin{techenv}
+  \row{Technologies}{Typo3, HTML, JavaScript, jQuery}
+\end{techenv}
+\end{detailpage}
+
+% ---------------------------------------------------------------- 14
+\begin{detailpage}
+\company{Fitness France}{Développeur web (stage)}{01/2012 – 07/2012}
+\intro{Développement de fonctionnalités pour une entreprise spécialisée dans la communication des salles de sport.}
+
+\keys
+\begin{details}
+  \item Refonte totale du back-office (6 mois)
+  \item Outil d’ajout d’images et de vidéos au back-office en PHP, HTML, jQuery et SQL (2 mois)
+  \item Outil de parrainage en PHP5, SQL et JavaScript (1 mois)
+  \item Outil de personnalisation du back-office client (1 mois)
+  \item Refonte de l’aperçu d’un club en HTML5 et PHP (1 mois)
+  \item Outil de création de newsletters en PHP et JavaScript (2 semaines)
+\end{details}
+
+\begin{techenv}
+  \row{Technologies}{SVN, PHP5, SQL, MySQL, phpMyAdmin, HTML, JavaScript, jQuery}
+\end{techenv}
+
+\vspace{18mm}
+\company{CapitalData}{Développeur web (stage)}{10/2011 – 12/2011}
+\intro{Migration de données, conception et maintenance des bases de données, et outil d’analyse de l’efficacité des clics dans les campagnes emailing.}
+
+\keys
+\begin{details}
+  \item Création et maintenance de bases de données SQL (3 mois)
+  \item Outil de statistiques en PHP, HTML et SQL (1 mois)
+  \item Scripts de migration de flux d’information entre serveurs en PHP (1 semaine)
+\end{details}
+
+\begin{techenv}
+  \row{Technologies}{HTML, PHP, SQL}
+\end{techenv}
+\end{detailpage}
+
+\end{document}

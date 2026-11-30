@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="{lang}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{title}</title>
+<meta name="description" content="{description}">
+<link rel="icon" href="{prefix}logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,300;0,400;0,500;0,700;0,900;1,300&display=swap" rel="stylesheet">
+<style>
+:root {{
+  --navy: #1C2B3A; --accent: #1A968A; --accent-light: #6CC9BE; --tint: #E8F3F2;
+  --ink: #1F2933; --muted: #6B7785; --side-text: #C9D1D9; --tag-bg: #2E4052;
+  --bg: #F4F6F8; --card: #FFFFFF; --line: #D9DEE3;
+}}
+@media (prefers-color-scheme: dark) {{
+  :root {{
+    --ink: #E4E8EC; --muted: #9AA5B1; --tint: #17302E; --bg: #0F1720;
+    --card: #16212C; --line: #2A3846; --accent: #3DB5A8;
+  }}
+}}
+* {{ box-sizing: border-box; }}
+html {{ scroll-behavior: smooth; }}
+body {{
+  margin: 0; background: var(--bg); color: var(--ink);
+  font: 300 16px/1.6 Roboto, system-ui, sans-serif;
+}}
+a {{ color: var(--accent); }}
+.layout {{ display: grid; grid-template-columns: 320px 1fr; max-width: 1200px; margin: 0 auto; min-height: 100vh; }}
+
+/* ---------- Barre latérale */
+aside {{ background: var(--navy); color: var(--side-text); padding: 40px 28px; }}
+aside .sticky {{ position: sticky; top: 32px; }}
+aside img.logo {{ width: 84px; display: block; margin-bottom: 8px; }}
+aside h2 {{
+  color: #fff; font-weight: 700; font-size: .95rem; letter-spacing: .18em; text-transform: uppercase;
+  margin: 28px 0 12px; padding-bottom: 6px; border-bottom: 1px solid var(--accent);
+}}
+aside .kv {{ display: flex; flex-direction: column; margin-bottom: 12px; font-size: .9rem; }}
+aside .lbl {{ color: var(--accent-light); font-weight: 700; font-size: .7rem; letter-spacing: .14em; text-transform: uppercase; margin-bottom: 3px; }}
+aside .strong {{ color: #fff; font-weight: 500; }}
+aside .muted {{ color: var(--side-text); }}
+aside a {{ color: var(--accent-light); }}
+aside .lang {{ font-size: .9rem; margin-bottom: 4px; }}
+aside .lang strong {{ color: #fff; font-weight: 500; }}
+.tags {{ display: flex; flex-wrap: wrap; gap: 5px; }}
+.tag {{ background: var(--tag-bg); color: #fff; font-size: .75rem; padding: 2px 8px; border-radius: 3px; font-weight: 400; }}
+
+/* ---------- Colonne principale */
+main {{ padding: 40px 48px 64px; min-width: 0; }}
+.topbar {{ display: flex; justify-content: flex-end; gap: 10px; flex-wrap: wrap; margin-bottom: 24px; }}
+.btn {{
+  display: inline-block; padding: 7px 16px; border: 1px solid var(--accent); border-radius: 999px;
+  color: var(--accent); text-decoration: none; font-weight: 500; font-size: .85rem;
+}}
+.btn:hover {{ background: var(--accent); color: #fff; }}
+.hero h1 {{ margin: 0; font-size: clamp(2rem, 5vw, 3rem); line-height: 1.1; }}
+.hero h1 .first {{ font-weight: 300; display: block; }}
+.hero h1 .last {{ font-weight: 700; }}
+.hero .job {{ color: var(--accent); font-weight: 500; font-size: 1.25rem; margin: 12px 0; }}
+.hero .summary {{ max-width: 70ch; }}
+.stats {{ display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin: 24px 0 8px; }}
+.stat {{ background: var(--tint); border-radius: 6px; padding: 14px; text-align: center; display: flex; flex-direction: column; }}
+.stat .val {{ color: var(--accent); font-weight: 700; font-size: 1.6rem; }}
+.stat .lab {{ color: var(--muted); font-size: .85rem; }}
+.stat .note {{ color: var(--muted); font-size: .75rem; margin-top: 4px; }}
+h2.section {{
+  font-size: 1.05rem; letter-spacing: .18em; text-transform: uppercase; font-weight: 700;
+  border-bottom: 1px solid var(--ink); padding-bottom: 6px; margin: 40px 0 20px;
+}}
+.company {{ background: var(--card); border-top: 6px solid var(--accent); border-radius: 6px; padding: 24px 28px; margin-bottom: 24px; box-shadow: 0 1px 3px rgb(0 0 0 / .06); }}
+.company h2 {{ margin: 0; font-weight: 900; font-size: 1.6rem; }}
+.company .role {{ display: flex; justify-content: space-between; flex-wrap: wrap; gap: 4px 16px; color: var(--accent); font-weight: 500; margin: 4px 0 12px; border-bottom: 1px solid var(--line); padding-bottom: 10px; }}
+.intro {{ background: var(--tint); font-style: italic; padding: 12px 16px; border-radius: 4px; font-size: .95rem; }}
+.project {{ margin-top: 24px; padding-top: 4px; }}
+.project + .project {{ border-top: 1px dashed var(--line); padding-top: 20px; }}
+.project h3 {{ margin: 0; font-size: 1.2rem; font-weight: 700; }}
+.project h3 .sub {{ color: var(--accent); font-size: .72rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; margin-left: 8px; }}
+.tagline {{ color: var(--muted); font-style: italic; margin: 4px 0 8px; }}
+.keyhead {{ color: var(--accent); font-size: .72rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; margin: 16px 0 4px; }}
+main ul {{ margin: 4px 0; padding-left: 20px; }}
+main li {{ margin: 2px 0; }}
+main li::marker {{ color: var(--accent); }}
+main li ul {{ font-size: .92rem; color: var(--muted); }}
+.tech {{ background: var(--navy); color: var(--side-text); border-radius: 4px; padding: 12px 16px; margin-top: 16px; font-size: .88rem; }}
+.tech-title {{ color: var(--accent-light); font-weight: 700; font-size: .7rem; letter-spacing: .14em; text-transform: uppercase; margin: 0 0 6px; }}
+.tech dl {{ margin: 0; display: grid; grid-template-columns: max-content 1fr; gap: 2px 12px; }}
+.tech dt {{ color: #fff; font-weight: 500; }}
+.tech dd {{ margin: 0; }}
+footer {{ color: var(--muted); font-size: .8rem; text-align: center; margin-top: 40px; }}
+
+@media (max-width: 860px) {{
+  .layout {{ grid-template-columns: 1fr; }}
+  aside {{ order: 2; padding: 32px 16px; }}
+  aside .sticky {{ position: static; }}
+  main {{ padding: 24px 16px 40px; }}
+  .company {{ padding: 18px 16px; }}
+  .tech dl {{ grid-template-columns: 1fr; }}
+}}
+@media print {{
+  body {{ background: #fff; }}
+  .topbar {{ display: none; }}
+  .company {{ box-shadow: none; break-inside: avoid-page; }}
+  aside, .tech {{ -webkit-print-color-adjust: exact; print-color-adjust: exact; }}
+}}
+</style>
+</head>
+<body>
+<div class="layout">
+  <aside>
+    <div class="sticky">
+      <img class="logo" src="{prefix}logo.png" alt="">
+      {sidebar}
+    </div>
+  </aside>
+  <main>
+    <nav class="topbar">
+      {pdf}
+      <a class="btn" href="{switch_href}">{switch_label}</a>
+    </nav>
+    <header class="hero">
+      <h1><span class="first">{first}</span> <span class="last">{last}</span></h1>
+      <p class="job">{job_title}</p>
+      <p class="summary">{summary}</p>
+      <div class="stats">{stats}</div>
+    </header>
+    <h2 class="section">{exp_title}</h2>
+    {jobs}
+    <footer>© {first} {last}</footer>
+  </main>
+</div>
+</body>
+</html>

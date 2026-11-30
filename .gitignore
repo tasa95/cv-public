@@ -1,0 +1,12 @@
+# Fichiers de compilation LaTeX
+*.aux
+*.log
+*.out
+*.toc
+*.synctex.gz
+*.fls
+*.fdb_latexmk
+# PDF compilés dans fr/ et en/ (copiés dans docs/ par site/build.py)
+/fr/cv.pdf
+/en/cv.pdf
+__pycache__/
