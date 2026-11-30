@@ -30,6 +30,14 @@ docs/                    site généré, servi par GitHub Pages
 Pour modifier une expérience, il suffit d'éditer le fichier concerné dans
 `sections/`, en FR et en EN.
 
+## Dépendances (Fedora)
+
+```sh
+sudo dnf install texlive-luatex texlive-luaotfload texlive-fontspec texlive-babel \
+  texlive-babel-french texlive-babel-english texlive-xcolor texlive-enumitem \
+  texlive-geometry texlive-hyperref texlive-graphics google-roboto-fonts
+```
+
 ## Mettre à jour le CV
 
 ```sh
