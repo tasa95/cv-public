@@ -297,9 +297,11 @@ def render(cv: dict, labels: dict, keys_label: str, has_pdf: bool) -> str:
     first, *rest = cv["name"]
     return TEMPLATE.format(
         lang=labels["html_lang"], prefix=labels["prefix"],
-        title=html.escape(f'{first} {" ".join(rest).title()} — {cv["title"]}'),
+        title=html.escape(f'{first} {" ".join(rest).title()}'
+                          + (f' — {cv["title"]}' if cv["title"] else "")),
         description=html.escape(labels["description"]),
-        first=first, last=" ".join(rest), job_title=cv["title"], summary=cv["summary"],
+        first=first, last=" ".join(rest), summary=cv["summary"],
+        job_title=f'<p class="job">{cv["title"]}</p>' if cv["title"] else "",
         stats=stats, sidebar="".join(side), exp_title=cv["exp_title"], jobs="".join(jobs),
         switch_href=labels["switch_href"], switch_label=labels["switch_label"], pdf=pdf,
     )
